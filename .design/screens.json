@@ -1,0 +1,30 @@
+{
+  "signInPath": "/auth",
+  "hideSelectors": [".tsqd-open-btn-container", ".tsqd-parent-container"],
+  "user": "eve",
+  "password": "memos-demo-1",
+  "screens": [
+    { "id": "sign-in", "path": "/auth", "auth": false, "files": ["src/pages/SignIn.tsx", "src/components/PasswordSignInForm"] },
+    { "id": "sign-up", "path": "/auth/signup", "auth": false, "files": ["src/pages/SignUp.tsx"] },
+    { "id": "home", "path": "/", "files": ["src/pages/Home.tsx", "src/components/MemoView", "src/components/MemoEditor", "src/layouts", "src/components/Navigation", "src/components/AppSidebar"] },
+    { "id": "explore", "path": "/explore", "files": ["src/pages/Home.tsx", "src/components/MemoView", "src/layouts"] },
+    { "id": "memo-detail", "path": "/memos/Nshb8hZEvFvjkyXwAqTrnZ", "files": ["src/pages/MemoDetail.tsx", "src/components/MemoView", "src/components/MemoDetail"] },
+    { "id": "archived", "path": "/archived", "files": ["src/pages/Archived.tsx", "src/components/MemoView"] },
+    { "id": "attachments", "path": "/attachments", "files": ["src/pages/Attachments.tsx"] },
+    { "id": "inbox", "path": "/inbox", "files": ["src/pages/Inboxes.tsx", "src/components/Inbox"] },
+    { "id": "calendar", "path": "/calendar", "files": ["src/pages/Calendar.tsx"] },
+    { "id": "map", "path": "/map", "wait": 3000, "files": ["src/pages/Map.tsx"] },
+    { "id": "views", "path": "/views", "files": ["src/pages/MemoViews.tsx"] },
+    { "id": "space", "path": "/spaces/45a17823-576b-41bc-b59a-795333b264e0", "files": ["src/router/SpaceRoute.tsx", "src/pages/Home.tsx"] },
+    { "id": "about", "path": "/about", "files": ["src/pages/About.tsx"] },
+    { "id": "not-found", "path": "/404", "files": ["src/pages/NotFound.tsx"] },
+    { "id": "settings-account", "path": "/setting#my-account", "files": ["src/pages/Setting.tsx", "src/components/Settings"] },
+    { "id": "settings-preference", "path": "/setting#preference", "files": ["src/pages/Setting.tsx", "src/components/Settings"] },
+    { "id": "settings-tokens", "path": "/setting#access-token", "files": ["src/pages/Setting.tsx", "src/components/Settings"] },
+    { "id": "settings-webhook", "path": "/setting#webhook", "files": ["src/pages/Setting.tsx", "src/components/Settings"] },
+    { "id": "settings-members", "path": "/setting#member", "files": ["src/pages/Setting.tsx", "src/components/Settings"] },
+    { "id": "settings-system", "path": "/setting#system", "files": ["src/pages/Setting.tsx", "src/components/Settings"] },
+    { "id": "settings-tags", "path": "/setting#tags", "files": ["src/pages/Setting.tsx", "src/components/Settings"] },
+    { "id": "settings-storage", "path": "/setting#storage", "files": ["src/pages/Setting.tsx", "src/components/Settings"] }
+  ]
+}

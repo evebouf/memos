@@ -1,0 +1,12 @@
+[
+  {"id": "frame", "rule": "The page uses the right frame from DESIGN.md section 2: content pages sit in a centered reading column with even margins; tool pages (settings, attachments, calendar, map, views, inbox) use the full main area width."},
+  {"id": "title", "rule": "One clear page title in the spec's title style, aligned with the content's left edge, with the page's main action (if any) on the same line."},
+  {"id": "type", "rule": "Type follows section 4: at most three sizes, hierarchy by weight and gray, sentence case labels."},
+  {"id": "actions", "rule": "Buttons follow section 5: at most one filled ink primary per view, the rest secondary/ghost, destructive actions in red only."},
+  {"id": "one_style", "rule": "Each component type has one style on the page: one card treatment, one tag chip, one badge style, one row style (section 5)."},
+  {"id": "containment", "rule": "Surfaces are flat: no card-in-card, no border plus shadow, no extra gray band stacked under a card, no boxed-within-boxed settings groups."},
+  {"id": "no_orange", "rule": "No orange or amber anywhere in chrome or accents; red/green/yellow only for error/success/warning (section 3)."},
+  {"id": "alignment", "rule": "Shared left edges and even gaps between repeated items; nothing floats misaligned (section 6)."},
+  {"id": "empty", "rule": "Any empty state is one line saying what goes here plus one action, in the shared layout (section 5). not_applicable when the page has data."},
+  {"id": "phone", "rule": "At phone width nothing scrolls sideways, clips, overlaps or wraps mid-word, and the main action is reachable (section 7)."}
+]
