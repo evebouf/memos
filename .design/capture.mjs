@@ -8,7 +8,9 @@ import path from "node:path";
 // Resolve Playwright from the working directory (web/), where the app already installs it.
 const { chromium } = createRequire(path.join(process.cwd(), "noop.js"))("@playwright/test");
 const [base = "http://localhost:3001", out = "shots"] = process.argv.slice(2);
+// Screens come from discover.mjs output (DESIGN_SCREENS) merged over screens.json (sign-in settings, hidden overlays).
 const cfg = JSON.parse(fs.readFileSync(new URL("./screens.json", import.meta.url)));
+if (process.env.DESIGN_SCREENS) cfg.screens = JSON.parse(fs.readFileSync(process.env.DESIGN_SCREENS)).screens;
 const viewports = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
 fs.mkdirSync(out, { recursive: true });
 
