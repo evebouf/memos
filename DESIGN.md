@@ -1,75 +1,86 @@
 # Memos design spec (DESIGN.md)
 
-Status: draft v0.1 (2026-12-29). The written standard every Memos screen is judged against. When this file and an opinion
-disagree, this file wins; when this file is silent, ask the owner and add the answer here.
+Status: draft v0.2 (2026-12-29). The standard every Memos screen is judged against. It describes Memos's **own** design
+language; it does not import another product's look. When this file is silent, ask the owner and add the answer here.
 
-Built from: the `@usememos/ui` system already in the repo (tokens, type classes, components — the styling stack stays as is),
-common B2B/SaaS conventions (Linear, Vercel Geist, Stripe, Notion, Polaris, Primer; 300+ shipped screens on Mobbin), and the
-owner's taste below. Nothing here asks for a new dependency or a second styling system.
+How it was built, in order of authority:
+1. **Extracted from Memos itself**: the `@usememos/ui` system it ships (`web/node_modules/@usememos/ui/llms-full.txt`:
+   tokens, type scale, components, patterns) and the 22 rendered screens. Section 1–6 restate those rules; section 7 lists
+   where the app breaks them today.
+2. **General product-UI conventions** to fill gaps (Linear, Stripe, Polaris, Primer; shipped-screen research).
+3. **General taste**: fills over borders, one style per component, few fonts and sizes, nothing wraps or clips,
+   tool pages use the width while reading pages keep margins, plain short copy.
 
-## 1. Principles
+Redesign PRs make Memos more consistent with itself and fix real breakage. They never rebrand it.
 
-1. **Content first.** Notes are the product. Chrome is quiet: neutrals, ink emphasis, no decoration.
-2. **One style per component.** One button hierarchy, one card, one tag chip, one list row, one empty state. If two
-   screens show the same kind of thing, they show it the same way.
-3. **Plain and confident.** Short sentence-case labels, one-line explanations. If a control needs two lines to explain, the
-   control is wrong.
-4. **Simple first.** Show what most people need; push the rest one click away.
+## 1. Character (from @usememos/ui)
 
-## 2. Page frames
+Calm, dense and flat. "Ink on paper": a pale warm-gray canvas, white surfaces, near-black ink for emphasis. Work first:
+content and editing get attention; navigation and controls recede. Hierarchy from alignment, spacing, text contrast and
+surface lightness before borders or icons.
 
-| Kind | Screens | Frame |
-| --- | --- | --- |
-| Content | Home, Explore, Space timeline, Archived, Memo detail, About, Sign in/up, 404 | Centered reading column, max 640px for notes (720px with a side panel), even margins |
-| Tool | Settings, Attachments, Calendar, Map, Views, Inbox | Full width of the main area with 24px (desktop) / 16px (phone) padding; tables and grids use the width |
+## 2. Color (Memos's own roles)
 
-- The app sidebar is the only persistent navigation. At most one sticky element per view.
-- Page title: one per page, `mu-title`, top-left of the main area, aligned with the content's left edge. Primary page action sits on the same line, right-aligned.
+- Canvas warm gray (OKLCH hue 95), surfaces and keys white, ink `primary` for the primary button, checked marks and switch-on.
+- `accent` is a quiet blue used **only for links and text selection**, never a fill. Blue at rest anywhere else is a bug.
+- Status colors only for status: green success, **amber warning**, red danger. None is used for emphasis or decoration,
+  and status color always comes with a word or icon.
+- Brand hues never fill controls. Use `mu-` tokens only; no raw hex or Tailwind palette colors.
 
-## 3. Color
+## 3. Type (Memos's own scale)
 
-- Use `mu-` tokens only (`bg-mu-surface`, `text-mu-text-secondary`, …). No raw hex, no Tailwind palette colors.
-- Ink (near-black) is the only emphasis color. Grays for structure.
-- **No orange or amber**, anywhere: not for accents, pins, highlights, links, badges or charts.
-- Red only for errors and destructive actions; green only for success; yellow only for warnings.
-- Avatars and generated illustrations stay neutral or muted; no saturated decorative color in chrome.
+- System UI font. Four sizes: 13 (`caption`), 14 (`body`/`label`), 16, 20 (`heading`, page title only, once per page).
+- Two weights, 400 and 500. Names and labels 500; values, rows and descriptions 400.
+- Section titles are `label` (14/500), never larger than the text around them; space sets them apart.
+- Sentence case everywhere; buttons start with a verb; no decorative emoji in labels.
 
-## 4. Type
+## 4. Components and patterns (one style each)
 
-- System font via `@usememos/ui`; type classes only (`mu-title`, `mu-label`, `mu-body`, `mu-caption`). No Tailwind text sizes.
-- Hierarchy comes from weight and color, not size jumps. At most three sizes on one screen.
-- Sentence case for every label, button, heading and menu item.
+- **Buttons**: 32px default, default-shape corners. `primary` ink (one per view), `neutral` key, `ghost`, `danger`. Pills only
+  for compact reaction-style controls.
+- **Entry (a memo, comment)**: header line in `caption` gray (who/when, visibility Badge, hover menu); body; footer with tags as
+  neutral Badges, attachments, reactions. Lines `space-2` apart. **Entries are separated by `space-6` whitespace or a
+  Separator, never by boxes.**
+- **Tags**: one neutral Badge with a `Hash` icon, the same in sidebar, memo footer and settings.
+- **Settings**: each section is a `label` title + one List of horizontal Fields (name left, control right); records (tokens,
+  webhooks, members) in a List or bordered Table. Switches save at once; no stacked boxes.
+- **Empty state**: centered, a title line saying what's missing, one line of help, at most one action, no illustration.
+- **Confirmation**: destructive actions open an alert dialog naming object and outcome, ghost Cancel + danger Button.
+- **Icons**: Lucide, one 1.25px stroke, 12/14/16px boxes.
 
-## 5. Components (one style each)
+## 5. Layout
 
-- **Buttons.** One primary (ink, filled) per view for the main action; secondary/ghost for the rest; destructive = red text
-  inside a confirm. Icon-only buttons get a tooltip.
-- **Cards.** A memo card is one surface: white on the canvas, one hairline or none — never border + shadow, never a card
-  inside a card. Footer strips (comments, reactions) sit inside the card padding, not as a second gray band.
-- **Tags.** One chip style everywhere (sidebar, memo body, settings). Same radius, fill and type.
-- **Lists and tables.** Settings records (members, tokens, webhooks, storage) use the package `List`/`Table`: one row
-  height, label left, meta in `mu-caption` gray, row actions in a trailing `…` menu.
-- **Badges.** Status/role badges use one `Badge` style; don't mix outlined and filled badges in the same row.
-- **Empty states.** One line saying what goes here + one action. Same layout on every screen.
-- **Forms.** `Field` with label above, description below in `mu-caption`; errors under the field, never in a toast.
+- ≥1024px (`md`): a fixed, user-resizable sidebar, 272px by default (the app's `SIDEBAR_DEFAULT_WIDTH`, which overrides the
+  package's 240px); below, a Drawer from a ghost button. Exact pixel widths are not judged.
+- Auth pages (sign in/up) have no sidebar; the brand wordmark above the form is a brand mark, not a heading (AGENTS.md
+  allows its own size).
+- Page header: one `heading` with the page's one primary action at the right.
+- **Reading pages** (Home, Explore, Space, Archived, Memo detail, About, Sign in/up, 404): content column ≤ 720px, padded
+  16px phone / 24px desktop.
+- **Tool pages** (Settings, Attachments, Calendar, Map, Views, Inbox): Memos currently caps these at 720px too. General taste
+  says tool pages use the full width; pending owner call (section 8).
+- 4px spacing scale; shared left edge for header, filters and content; equal gaps between repeated items.
 
-## 6. Spacing and alignment
+## 6. Phone (390px)
 
-- 4px scale. Shared left edge for title, filters and content. Equal gaps between repeated items.
-- Settings: section title, then groups separated by space or a single separator — no stacked boxes.
+Page never scrolls sideways; chip rows may scroll inside themselves. Nothing clips, overlaps or wraps mid-word. Controls keep
+their size on touch; the main action is reachable without opening the drawer.
 
-## 7. Phone (390px)
+## 7. Where the app breaks its own system today (from the screens)
 
-- The page never scrolls sideways; chip rows may scroll inside themselves.
-- Nothing clips, wraps mid-word or overlaps. Tap targets ≥ 40px.
-- Sidebar becomes a drawer; the main action stays reachable without opening it.
+- Memos render as bordered/shadowed **cards**, and comment previews add a gray band under the card: the system says entries are
+  separated by space, never boxes.
+- **Checked task boxes are blue**: the system says checked marks are ink; blue is for links only.
+- **Pinned memos get an amber folded corner** and default avatars are amber/gold: amber is reserved for warnings.
+- Several screens have **no page heading** (Home, Explore, Space) or more than one heading-size element.
+- Settings sections mix boxed groups with plain rows; some record lists don't use the List/Table pattern.
+- Phone: long code lines and author/space labels clip in memo headers.
 
-## 8. Out of scope for redesign PRs
+## 8. Owner's calls (interview)
 
-- Back-end, API, data model, copy changes beyond labels, and any new dependency.
-- Redesign PRs are front-end only, keep every piece of information that was on screen (information parity), ship with no
-  variant toggle (the new design replaces the old), and keep the existing stack (`@usememos/ui` + Tailwind v4).
+_Pending._
 
-## 9. Owner's calls (interview)
+## 9. Redesign PR guardrails
 
-_Pending: folded in after the owner interview._
+Front-end only; information parity (nothing that was on screen disappears); no variant toggle (the change replaces the old);
+styling stack preserved (`@usememos/ui` + Tailwind v4, no new dependency); Memos brand and component library kept.

@@ -28,7 +28,7 @@ def img(path):
 
 def build(shots):
     rules = "\n".join(f"- {r['id']}: {r['rule']}" for r in RULES)
-    content = [{"type": "text", "text": f"You are a senior product designer reviewing a {PRODUCT} screen against its written design spec.\n\nThe spec, DESIGN.md:\n{SPEC}\n\nThe screen follows: a desktop screenshot (1440 wide), then a phone screenshot (390 wide) when given."}]
+    content = [{"type": "text", "text": f"You are a senior product designer reviewing a {PRODUCT} screen against its written design spec. The spec describes the product's OWN design language: judge consistency with it and real breakage, not any outside brand or taste.\n\nThe spec, DESIGN.md:\n{SPEC}\n\nThe screen follows: a desktop screenshot (1440 wide), then a phone screenshot (390 wide) when given."}]
     content += [img(s) for s in shots]
     content.append({"type": "text", "text": "Judge each rule from what renders, the way a designer would. Use not_applicable only when the screen has nothing the rule is about. "
                     "For each fail give a one-line concrete fix (empty string when it passes). Then say whether you would accept this screen as on-spec as it is.\n\nRules:\n" + rules})

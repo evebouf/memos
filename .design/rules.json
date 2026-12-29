@@ -1,12 +1,11 @@
 [
-  {"id": "frame", "rule": "The page uses the right frame from DESIGN.md section 2: content pages sit in a centered reading column with even margins; tool pages (settings, attachments, calendar, map, views, inbox) use the full main area width."},
-  {"id": "title", "rule": "One clear page title in the spec's title style, aligned with the content's left edge, with the page's main action (if any) on the same line."},
-  {"id": "type", "rule": "Type follows section 4: at most three sizes, hierarchy by weight and gray, sentence case labels."},
-  {"id": "actions", "rule": "Buttons follow section 5: at most one filled ink primary per view, the rest secondary/ghost, destructive actions in red only."},
-  {"id": "one_style", "rule": "Each component type has one style on the page: one card treatment, one tag chip, one badge style, one row style (section 5)."},
-  {"id": "containment", "rule": "Surfaces are flat: no card-in-card, no border plus shadow, no extra gray band stacked under a card, no boxed-within-boxed settings groups."},
-  {"id": "no_orange", "rule": "No orange or amber anywhere in chrome or accents; red/green/yellow only for error/success/warning (section 3)."},
-  {"id": "alignment", "rule": "Shared left edges and even gaps between repeated items; nothing floats misaligned (section 6)."},
-  {"id": "empty", "rule": "Any empty state is one line saying what goes here plus one action, in the shared layout (section 5). not_applicable when the page has data."},
-  {"id": "phone", "rule": "At phone width nothing scrolls sideways, clips, overlaps or wraps mid-word, and the main action is reachable (section 7)."}
+  {"id": "layout", "rule": "The page follows Memos's layout (DESIGN.md section 5): sidebar or drawer, one page heading with the primary action at its right where the page has one, content in its column with even padding. Judge tool-page width as pass either way; that call is pending."},
+  {"id": "type", "rule": "Type stays on Memos's own scale (section 3): sizes 13/14/16/20 only, 20 only for the one page heading, weights 400/500, section titles not larger than surrounding text, sentence case."},
+  {"id": "color_roles", "rule": "Colors keep Memos's own roles (section 2): blue only on links and selection, ink for primary/checked, amber/green/red only for real status with a word or icon, no brand hue filling controls."},
+  {"id": "entries", "rule": "Memos, comments and other repeated entries follow the Entry pattern (section 4): caption header, body, footer; separated by whitespace or a separator, not boxed cards or stacked gray bands. not_applicable when there are no entries."},
+  {"id": "one_style", "rule": "Each component type has one style on the page, matching the package: one button set, one tag Badge, one list row, one badge style (section 4)."},
+  {"id": "settings_pattern", "rule": "Settings and record lists use a label section title plus one List of horizontal Fields or a bordered Table, without boxes inside boxes (section 4). not_applicable on non-settings pages."},
+  {"id": "alignment", "rule": "Shared left edges and even gaps between repeated items; nothing floats misaligned (section 5)."},
+  {"id": "empty", "rule": "Any empty state is centered, says what's missing, one help line, at most one action, no illustration (section 4). not_applicable when the page has data."},
+  {"id": "phone", "rule": "At phone width nothing scrolls sideways, clips, overlaps or wraps mid-word, and the main action is reachable (section 6)."}
 ]
